@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/btavs/Downloads/index.html -->
+<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arda Polat Tavşan — Portföy</title>
+  <link href="./Arda Polat Tavşan — Portföy_files/css2" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f5f2ed;
+      --dark: #0d0d0d;
+      --accent: #1a3a5c;
+      --sky: #4a90c4;
+      --light-sky: #d4e8f5;
+      --muted: #8a8278;
+      --card: #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(245,242,237,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, var(--light-sky) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(74,144,196,0.12) 0%, transparent 60%);
+    }
+
+    /* Airplane SVG decoration */
+    .plane-deco {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.08;
+      width: 520px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(-50%) rotate(-2deg); }
+      50% { transform: translateY(calc(-50% - 18px)) rotate(2deg); }
+    }
+
+    /* Dotted grid */
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(0,0,0,0.12) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.35;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 2rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block; width: 6px; height: 6px;
+      background: var(--sky); border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: var(--dark);
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-name span { color: var(--sky); }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.7;
+      font-weight: 300;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 0.4rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #0f2840; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,58,92,0.25); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--light-sky); transform: translateY(-2px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: 0.04em;
+      color: var(--dark);
+      margin-bottom: 3rem;
+    }
+
+    /* ── HAKKIMDA ── */
+    #hakkimda { background: var(--dark); color: #fff; }
+    #hakkimda .section-title { color: #fff; }
+    #hakkimda .section-label { color: var(--sky); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+    }
+    .about-text p strong { color: #fff; font-weight: 500; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      transition: background 0.2s;
+    }
+    .stat-card:hover { background: rgba(74,144,196,0.1); }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--sky);
+      line-height: 1;
+    }
+    .stat-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.3rem;
+    }
+
+    /* ── PROJELER ── */
+    #projeler { background: var(--bg); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card);
+      border-radius: 1rem;
+      padding: 2rem;
+      border: 1px solid rgba(0,0,0,0.07);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--sky), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    .project-card:hover::before { transform: scaleX(1); }
+
+    .project-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .project-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      color: var(--dark);
+      margin-bottom: 0.6rem;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .project-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--light-sky);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      padding: 0.25rem 0.7rem;
+      border-radius: 2rem;
+    }
+
+    /* ── İLETİŞİM ── */
+    #iletisim { background: var(--light-sky); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+    .contact-info p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .social-links { display: flex; flex-direction: column; gap: 0.8rem; }
+    .social-link {
+      display: flex; align-items: center; gap: 0.8rem;
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 0.9rem;
+      padding: 0.6rem 1rem;
+      border-radius: 0.5rem;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(0,0,0,0.08);
+      transition: all 0.2s;
+    }
+    .social-link:hover { background: #fff; transform: translateX(4px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .social-link span:first-child { font-size: 1.2rem; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.8rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .form-group input,
+    .form-group textarea {
+      background: #fff;
+      border: 1.5px solid rgba(0,0,0,0.1);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--dark);
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+    }
+    .form-group textarea { min-height: 130px; }
+    .form-success {
+      display: none;
+      background: #e8f5e9;
+      border: 1px solid #a5d6a7;
+      color: #2e7d32;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2rem 3rem;
+      font-size: 0.85rem;
+      font-family: 'DM Mono', monospace;
+    }
+    footer span { color: var(--sky); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      section { padding: 4rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .plane-deco { width: 260px; opacity: 0.05; }
+    }
+  </style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">APT</div>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/btavs/Downloads/index.html#hakkimda">Hakkımda</a></li>
+    <li><a href="file:///C:/Users/btavs/Downloads/index.html#projeler">Projeler</a></li>
+    <li><a href="file:///C:/Users/btavs/Downloads/index.html#iletisim">İletişim</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Plane SVG decoration -->
+  <svg class="plane-deco" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 300 L760 180 L600 260 L580 440 L400 340 L40 300Z" fill="#1a3a5c"></path>
+    <path d="M580 440 L600 260 L680 380 Z" fill="#0d0d0d"></path>
+    <path d="M40 300 L200 320 L180 360 Z" fill="#0d0d0d"></path>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-tag">✈ Uçak Mühendisi Adayı</div>
+    <h1 class="hero-name">Arda<br>Polat<br><span>Tavşan</span></h1>
+    <p class="hero-sub">Gökyüzüne ulaşma hayaliyle mühendislik okuyan, merak eden ve üreten biri.</p>
+    <div class="hero-cta">
+      <a href="file:///C:/Users/btavs/Downloads/index.html#projeler" class="btn btn-primary">✦ Projelerimi Gör</a>
+      <a href="file:///C:/Users/btavs/Downloads/index.html#iletisim" class="btn btn-outline">İletişime Geç</a>
+    </div>
+  </div>
+</section>
+
+<!-- HAKKIMDA -->
+<section id="hakkimda">
+  <div class="section-label">// 01 — kim ben</div>
+  <div class="section-title">Hakkımda</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Merhaba! Ben <strong>Arda Polat Tavşan</strong>. Uçak mühendisi olmak için çalışan, havacılık dünyasına tutkuyla bağlı bir öğrenciyim.</p>
+      <p>Uçakların <strong>nasıl tasarlandığını</strong>, <strong>nasıl uçtuğunu</strong> ve gelecekte nasıl daha verimli hale gelebileceğini anlamak için her gün öğrenmeye devam ediyorum.</p>
+      <p>Teknolojiyi, mühendisliği ve yaratıcılığı bir araya getirerek <strong>fark yaratan projeler</strong> üretmek en büyük hedefim.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+        <div class="stat-num">∞</div>
+        <div class="stat-desc">Merak ve öğrenme isteği</div>
+      </div>
+      <div class="stat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+        <div class="stat-num">✈</div>
+        <div class="stat-desc">Havacılık tutkusu</div>
+      </div>
+      <div class="stat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+        <div class="stat-num">🎯</div>
+        <div class="stat-desc">Hedef odaklı çalışma</div>
+      </div>
+      <div class="stat-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
+        <div class="stat-num">🔧</div>
+        <div class="stat-desc">Mühendislik zihniyeti</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJELER -->
+<section id="projeler">
+  <div class="section-label">// 02 — çalışmalar</div>
+  <div class="section-title">Projeler</div>
+  <div class="projects-grid">
+    <div class="project-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+      <div class="project-icon">✈️</div>
+      <div class="project-title">Model Uçak Tasarımı</div>
+      <p class="project-desc">Aerodinamik prensipleri öğrenmek için tasarladığım ve inşa ettiğim model uçak projesi.</p>
+      <span class="project-tag">Aerodinamik</span>
+    </div>
+    <div class="project-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+      <div class="project-icon">📐</div>
+      <div class="project-title">Kanat Profili Analizi</div>
+      <p class="project-desc">Farklı kanat profillerinin kaldırma kuvvetini simülasyon ortamında karşılaştıran araştırma çalışması.</p>
+      <span class="project-tag">Simülasyon</span>
+    </div>
+    <div class="project-card" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+      <div class="project-icon">🚀</div>
+      <div class="project-title">Yakıt Verimliliği Araştırması</div>
+      <p class="project-desc">Modern jet motorlarında yakıt tüketimini azaltmaya yönelik yöntemleri inceleyen literatür çalışması.</p>
+      <span class="project-tag">Araştırma</span>
+    </div>
+    <div class="project-card" style="border: 2px dashed rgba(0, 0, 0, 0.12); background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 220px; text-align: center; opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;">
+      <div style="font-size:2rem; margin-bottom:0.8rem;">＋</div>
+      <div class="project-title" style="font-size:1.1rem;">Yeni Proje</div>
+      <p class="project-desc">Yakında burada...</p>
+    </div>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="section-label">// 03 — bana ulaş</div>
+  <div class="section-title">İletişim</div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>Selamlaşalım!</h3>
+      <p>Havacılık, mühendislik ya da herhangi bir konu hakkında konuşmak ister misin? Mesaj bırakmaktan çekinme.</p>
+      <div class="social-links">
+        <a href="file:///C:/Users/btavs/Downloads/index.html#" class="social-link" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;"><span>💼</span><span>LinkedIn — Arda Polat Tavşan</span></a>
+        <a href="file:///C:/Users/btavs/Downloads/index.html#" class="social-link" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;"><span>🐙</span><span>GitHub — @ardapolat</span></a>
+        <a href="file:///C:/Users/btavs/Downloads/index.html#" class="social-link" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;"><span>📧</span><span>E-posta</span></a>
+        <a href="file:///C:/Users/btavs/Downloads/index.html#" class="social-link" style="opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s;"><span>🐦</span><span>Twitter / X</span></a>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>AD SOYAD</label>
+            <input type="text" placeholder="Adın Soyadın" required="">
+          </div>
+          <div class="form-group">
+            <label>E-POSTA</label>
+            <input type="email" placeholder="ornek@mail.com" required="">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>KONU</label>
+          <input type="text" placeholder="Ne hakkında konuşmak istersin?">
+        </div>
+        <div class="form-group">
+          <label>MESAJ</label>
+          <textarea placeholder="Mesajını buraya yaz..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">✉ Mesaj Gönder</button>
+        <div class="form-success" id="formSuccess">✓ Mesajın alındı! En kısa sürede geri döneceğim.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Arda Polat Tavşan</span> — Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+  function submitForm(e) {
+    e.preventDefault();
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => success.style.display = 'none', 4000);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .stat-card, .social-link').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+
+
+</body></html>
